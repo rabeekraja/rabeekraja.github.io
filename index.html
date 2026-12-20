@@ -1,22 +1,119 @@
 <!doctype html>
-<html>
-  <head>
-    <title>Welcome rabeekraja.github.io Home</title>
-  </head>
-  <body>
-   
-<h3>Instructions</h3>
- <p>Create a web page using R Markdown that features a map created with Leaflet for Week 2 assignment for Data Products module.
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabeek Raja — Market Insights reports</title>
+<meta name="description" content="NSE end-of-day Market Insights reports: daily entry / exit report, stocks meeting the strategies, and quarterly big-investor accumulation.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#f6f7f5;--fg:#1c2321;--muted:#5d6b66;--card:#ffffff;--line:#dde3df;--accent:#1f6f5c;--warn-bg:#fbf0d9;--warn-fg:#5a3d00}
+@media (prefers-color-scheme: dark){:root{--bg:#121715;--fg:#e4ebe7;--muted:#9aa8a2;--card:#1a211e;--line:#2c3632;--accent:#5cc3a5;--warn-bg:#3a2e14;--warn-fg:#f0c060}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+header{border-bottom:1px solid var(--line)}
+nav{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+nav .brand{font:600 1.05rem Georgia,serif;margin-right:auto;color:var(--fg);text-decoration:none}
+nav a{text-decoration:none;font-size:.92rem}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
+h1{font:600 2.1rem/1.15 Georgia,serif;margin:0 0 6px}
+h2{font:600 1.25rem Georgia,serif;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 16px}
+.caveat{background:var(--warn-bg);color:var(--warn-fg);padding:10px 14px;border-radius:6px;font-size:.88rem}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card p{margin:4px 0 10px;color:var(--muted);font-size:.9rem}
+.latest{display:inline-block;padding:6px 12px;border-radius:6px;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:600;font-size:.9rem}
+.older{margin-top:10px;font-size:.85rem;color:var(--muted)}
+.older a{margin-right:8px;white-space:nowrap}
+footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.85rem}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><nav aria-label="Site">
+  <a class="brand" href="./">Rabeek Raja</a>
+  <a href="#reports">Reports</a>
+  <a href="market-insights/">All Market Insights reports</a>
+  <a href="#archive">Archive</a>
+  <a href="https://github.com/rabeekraja">GitHub</a>
+</nav></header>
 
-Host your webpage on either GitHub Pages, RPubs, or NeoCities.
+<main>
+  <h1>Market Insights</h1>
+  <p class="lead">NSE end-of-day reports, published automatically. <small id="updated"></small></p>
+  <p class="caveat" id="disclaimer">Educational and research material only. Descriptive signals under review. Not investment
+    advice and not a recommendation to buy or sell; the author is not a SEBI-registered investment adviser or research analyst.
+    Do your own research.</p>
 
-Your webpage must contain the date that you created the document, and it must contain a map created with Leaflet. We would love to see you show off your creativity!</p>
+  <section id="reports" class="grid" aria-label="Reports">
+    <article class="card" data-kind="reports">
+      <h2>Daily entry / exit report</h2>
+      <p>Each trading day: conviction entries with plans and the ledger's exits.</p>
+      <a class="latest" href="market-insights/">Latest report</a>
+      <div class="older"></div>
+    </article>
+    <article class="card" data-kind="strategy-picks">
+      <h2>Stocks meeting the strategies</h2>
+      <p>Stocks picked by the strategies that have been ahead of the market so far, with the factors behind each pick.</p>
+      <a class="latest" href="market-insights/">Latest picks</a>
+      <div class="older"></div>
+    </article>
+    <article class="card" data-kind="big-investors">
+      <h2>Big investors — top 20 accumulated</h2>
+      <p>Quarterly: where funds, FPIs and insurers raised their stakes most (NSE shareholding filings, holders ≥ 1%), with the
+        back-test caveat on what that has meant afterwards.</p>
+      <a class="latest" href="market-insights/">Latest quarter</a>
+      <div class="older"></div>
+    </article>
+  </section>
 
-<h3>Review criteria</h3>
-<p>
-The rubric contains the following two questions:
+  <section id="archive" style="margin-top:36px">
+    <h2>Archive</h2>
+    <p class="lead"><a href="coursework.html">Data Products coursework (2017–18)</a> ·
+      <a href="Week2.html">Week 2 map</a> · <a href="DataProductWk3Presentation.html">Week 3 presentation</a> ·
+      <a href="DataProductsWeek3Plotly.html">Week 3 Plotly</a> · <a href="DataProductsWeek4Assignment.html">Week 4 assignment</a></p>
+  </section>
+</main>
+<footer>Reports are generated from NSE end-of-day data and public filings. Source: <a href="https://github.com/rabeekraja/market-insights">rabeekraja/market-insights</a>.</footer>
 
-Does the web page feature a date and is this date less than two months before the date that you're grading this assignment?
-Does the web page feature an interactive map that appears to have been created with Leaflet?</p>
-  </body>
+<script>
+(function () {
+  var base = "market-insights/";
+  function label(kind, stem) {
+    if (kind === "big-investors") {
+      var d = new Date(stem + "T00:00:00");
+      return isNaN(d) ? stem : d.toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+    }
+    return stem;
+  }
+  fetch(base + "manifest.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+    if (!m) return;
+    if (m.updated) document.getElementById("updated").textContent = "Updated " + m.updated + " IST.";
+    if (m.disclaimer) document.getElementById("disclaimer").textContent = m.disclaimer;
+    document.querySelectorAll("[data-kind]").forEach(function (card) {
+      var k = m.kinds && m.kinds[card.getAttribute("data-kind")];
+      if (!k || !k.pages || !k.pages.length) return;
+      var latest = card.querySelector(".latest");
+      latest.href = base + k.dir + "/" + k.pages[0] + ".html";
+      latest.textContent = latest.textContent + " · " + label(card.getAttribute("data-kind"), k.pages[0]);
+      var older = card.querySelector(".older");
+      var rest = k.pages.slice(1, 13);
+      if (rest.length) {
+        older.appendChild(document.createTextNode("Earlier: "));
+        rest.forEach(function (p) {
+          var a = document.createElement("a");
+          a.href = base + k.dir + "/" + p + ".html";
+          a.textContent = label(card.getAttribute("data-kind"), p);
+          older.appendChild(a);
+        });
+        if (k.pages.length > 13) {
+          var all = document.createElement("a"); all.href = base; all.textContent = "all →"; older.appendChild(all);
+        }
+      }
+    });
+  }).catch(function () {});
+})();
+</script>
+</body>
 </html>
