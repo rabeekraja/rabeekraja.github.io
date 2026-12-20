@@ -20,12 +20,17 @@ h1{font:600 2.1rem/1.15 Georgia,serif;margin:0 0 6px}
 h2{font:600 1.25rem Georgia,serif;margin:0 0 4px}
 .lead{color:var(--muted);margin:0 0 16px}
 .caveat{background:var(--warn-bg);color:var(--warn-fg);padding:10px 14px;border-radius:6px;font-size:.88rem}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-.card p{margin:4px 0 10px;color:var(--muted);font-size:.9rem}
-.latest{display:inline-block;padding:6px 12px;border-radius:6px;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:600;font-size:.9rem}
-.older{margin-top:10px;font-size:.85rem;color:var(--muted)}
-.older a{margin-right:8px;white-space:nowrap}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));grid-template-rows:auto auto auto auto;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0;
+  display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.card h2{margin:0;align-self:start}
+.card p{margin:8px 0 14px;color:var(--muted);font-size:.9rem}
+.latest{justify-self:start;align-self:start;padding:7px 14px;border-radius:6px;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:600;font-size:.9rem}
+@supports not (grid-template-rows:subgrid){.card{display:flex;flex-direction:column}.card p{flex:1}.latest{align-self:flex-start}}
+.older{margin-top:12px;font-size:.82rem;color:var(--muted)}
+.older .lbl{display:block;margin-bottom:4px}
+.older .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px 10px}
+.older .links a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.85rem}
 small{color:var(--muted)}
 </style>
@@ -98,18 +103,22 @@ small{color:var(--muted)}
       latest.href = base + k.dir + "/" + k.pages[0] + ".html";
       latest.textContent = latest.textContent + " · " + label(card.getAttribute("data-kind"), k.pages[0]);
       var older = card.querySelector(".older");
-      var rest = k.pages.slice(1, 13);
+      var rest = k.pages.slice(1, 9);
       if (rest.length) {
-        older.appendChild(document.createTextNode("Earlier: "));
+        var lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = "Earlier";
+        var links = document.createElement("div"); links.className = "links";
         rest.forEach(function (p) {
           var a = document.createElement("a");
           a.href = base + k.dir + "/" + p + ".html";
           a.textContent = label(card.getAttribute("data-kind"), p);
-          older.appendChild(a);
+          links.appendChild(a);
         });
-        if (k.pages.length > 13) {
-          var all = document.createElement("a"); all.href = base; all.textContent = "all →"; older.appendChild(all);
+        if (k.pages.length > rest.length + 1) {
+          var all = document.createElement("a"); all.href = base; all.textContent = "All →"; links.appendChild(all);
         }
+        older.appendChild(lbl); older.appendChild(links);
+      } else {
+        older.textContent = "No earlier pages yet.";
       }
     });
   }).catch(function () {});
